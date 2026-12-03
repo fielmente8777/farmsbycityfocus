@@ -16,6 +16,7 @@ import PopUpForm from "../components/pop-up/PopUpForm";
 import Call from "../components/ContactButton/Call";
 import { contact } from "../utils/constent";
 import Whatsapp from "../components/ContactButton/WhatsApp";
+import Script from "next/script";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -84,6 +85,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Call callNumber={contact.phone[0]} />
           <Whatsapp whatsAppNumber={contact.phone[0]} />
         </WebProvider>
+        {/* Eazbot (Next.js, e.g. in app/layout.jsx) */}
+<Script id="eazbot-config" strategy="afterInteractive">
+  {`
+    window.eazbotConfig = {
+      ndid: "834c2f75-fb6f-4929-93a2-f1ad39a5717e",
+      hid: "59659855",
+    };
+  `}
+</Script>
+<Script src="https://cb-script.dyq28lyxrazm2.amplifyapp.com/widget/lead-chatbot.js" strategy="afterInteractive" />
       </body>
     </html>
   );
