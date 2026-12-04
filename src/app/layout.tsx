@@ -54,6 +54,9 @@ export const metadata: Metadata = {
   title: "Farms by City Focus | Private Farmhouses in Gurugram & Sohna",
   description:
     "Private farmhouses in Gurugram with a pool all to yourselves. Crystal Farmhouse & Sukoon Farmhouse for 25+ guests, private pool, sprawling lawns and bonfire evenings.",
+  verification: {
+    google: "tFQVZTWJe1QqRpf_rQAkd7U7icVLwd_YeIkKJ88w_Bg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -70,11 +73,48 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Jost:ital,wght@0,300..700;1,300..700&display=swap"
           rel="stylesheet"
         />
+        {/* Google tag (gtag.js) */}
+        <Script
+          id="google-tag-manager"
+          strategy="afterInteractive"
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-R97TDE9FQL"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-R97TDE9FQL');`}
+        </Script>
+        {/* Google Tag Manager */}
+        <Script
+          id="gtm"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-5363GCHG');`,
+          }}
+        />
+        {/* End Google Tag Manager */}
       </head>
       <body
         className={`${dmSans.variable} ${fraunces.variable} ${varelaRound.variable} ${cormorant.variable} ${jost.variable} ${playfair.variable} h-full antialiased`}
         suppressHydrationWarning={true}
       >
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-5363GCHG"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        {/* End Google Tag Manager (noscript) */}
         <WebProvider>
           <div className="max_screen_width bg-[#FFFDF6] min-h-screen relative shadow-[0_0_50px_rgba(58,36,6,0.08)]">
             <LandingNavbar />
@@ -85,6 +125,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Call callNumber={contact.phone[0]} />
           <Whatsapp whatsAppNumber={contact.phone[0]} />
         </WebProvider>
+        {/* Microsoft Clarity */}
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znr0ivjpho");`}
+        </Script>
         {/* Eazbot (Next.js, e.g. in app/layout.jsx) */}
 <Script id="eazbot-config" strategy="afterInteractive">
   {`
