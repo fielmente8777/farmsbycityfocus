@@ -54,6 +54,9 @@ export const metadata: Metadata = {
   title: "Farms by City Focus | Private Farmhouses in Gurugram & Sohna",
   description:
     "Private farmhouses in Gurugram with a pool all to yourselves. Crystal Farmhouse & Sukoon Farmhouse for 25+ guests, private pool, sprawling lawns and bonfire evenings.",
+  verification: {
+    google: "tFQVZTWJe1QqRpf_rQAkd7U7icVLwd_YeIkKJ88w_Bg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -115,6 +118,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <Call callNumber={contact.phone[0]} />
           <Whatsapp whatsAppNumber={contact.phone[0]} />
         </WebProvider>
+        {/* Microsoft Clarity */}
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","znr0ivjpho");`}
+        </Script>
+        {/* Eazbot (Next.js, e.g. in app/layout.jsx) */}
+<Script id="eazbot-config" strategy="afterInteractive">
+  {`
+    window.eazbotConfig = {
+      ndid: "834c2f75-fb6f-4929-93a2-f1ad39a5717e",
+      hid: "59659855",
+    };
+  `}
+</Script>
+<Script src="https://cb-script.dyq28lyxrazm2.amplifyapp.com/widget/lead-chatbot.js" strategy="afterInteractive" />
       </body>
       {/* Eazbot (Next.js, e.g. in app/layout.jsx) */}
       <Script id="eazbot-config" strategy="afterInteractive">

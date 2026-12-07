@@ -11,7 +11,20 @@ import { whatsappIcon, locationIcon } from "@/src/utils/icon";
 
 const FarmhouseCardItem = ({ card }: { card: FarmhouseCard }) => {
   const [activeImage, setActiveImage] = useState(card.mainImage);
+  const [thumbnails, setThumbnails] = useState(card.thumbs);
   const { setIsOpenFormPopUp } = useWebContext();
+
+  const handleThumbnailClick = (index: number) => {
+    const clickedImage = thumbnails[index];
+    if (!clickedImage || clickedImage === activeImage) return;
+
+    setThumbnails((prev) => {
+      const next = [...prev];
+      next[index] = activeImage;
+      return next;
+    });
+    setActiveImage(clickedImage);
+  };
 
   const handleBookNow = () => {
     setIsOpenFormPopUp(true);
@@ -40,15 +53,12 @@ const FarmhouseCardItem = ({ card }: { card: FarmhouseCard }) => {
 
         {/* Thumbnails */}
         <div className="grid grid-cols-3 gap-[10px] mt-[10px]">
-          {card.thumbs.map((thumb, i) => (
+          {thumbnails.map((thumb, i) => (
             <button
               key={i}
-              onClick={() => setActiveImage(thumb)}
-              className={`relative aspect-[16/10] rounded-xl overflow-hidden border-2 transition cursor-pointer group ${
-                activeImage === thumb
-                  ? "border-[#3A2406]"
-                  : "border-transparent opacity-80 hover:opacity-100"
-              }`}
+              type="button"
+              onClick={() => handleThumbnailClick(i)}
+              className="relative aspect-[16/10] rounded-xl overflow-hidden border-2 border-transparent opacity-85 hover:opacity-100 hover:border-[#DCCFB6] transition cursor-pointer group"
             >
               <Image
                 src={thumb}
