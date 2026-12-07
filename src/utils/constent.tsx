@@ -24,7 +24,7 @@ export const contact = {
   },
   callCta: `tel:+918920765734`,
   WhatsappCta: `https://wa.me/+918920765734?text=${enCodeText}`,
-  formDomain: "farmsbycityfocus",
+  formDomain: "Farmsbycityfocus",
   formHid: "",
 };
 // export const contact2 = {
